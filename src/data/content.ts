@@ -340,8 +340,8 @@ export const data = {
           { t: "11.15 am to 12.00 noon: Parent-Daughter Activity in the canteen.", s: ["connection:1"] },
           { t: "Everyone is dismissed at 12 noon. Parents are not allowed into the classrooms.", s: ["booklet:3", "slides:44"] },
           { t: "School buses do not run today. If she takes the school bus, collect her yourself at 12 noon. Buses start on Tuesday 5 January.", s: ["connection:1"] },
-          { t: "The school-based Student Care (YMCA) opens today for enrolled P1 students. If she goes to an outside student care centre, such as Morning Star opposite the school, confirm today's arrangements with the centre.", s: ["connection:2", "booklet:3"] },
-          { t: "The textbook and uniform suppliers are in school today. Parents may not come in during curriculum hours, so your daughter queues and buys on her own. Give her enough cash, and any credit note from the supplier for books paid for but not yet given.", s: ["connection:2", "connection:3"] },
+          { t: "The school-based Student Care (YMCA) opens today for enrolled P1 students. Outside student care centres must be arranged with the centre itself.", s: ["connection:2"] },
+          { t: "The textbook and uniform suppliers are in school today. If the supplier gave you a credit note for books paid for but not supplied, bring it today to collect them.", s: ["connection:2", "connection:3"] },
           { t: "All girls must be in full school uniform with white school shoes and socks. Hair must be tied neatly.", s: ["slides:44"] },
           { t: "She gets a temporary plastic nametag. Be ready to fill in her dismissal pick-up point and bus number if any.", s: ["booklet:7", "booklet:8"] },
           { t: "This is the only day parents are allowed into the school during curriculum time.", s: ["booklet:3"] }
@@ -614,7 +614,7 @@ export const data = {
           ], s: ["booklist:3"] },
           { k: "note", t: "Pacific Bookstores operating hours on collection days are Monday to Friday 9 am to 3 pm, with lunch from 12 noon to 1 pm. Saturday is closed.", s: ["booklist:3"] },
           { k: "note", tone: "info", t: "If you miss the walk-in day, order online and choose self-collection in school (school books only) or home delivery (school books and uniform or PE attire).", s: ["booklet:16"] },
-          { k: "note", t: "If you cannot buy in time for a good reason, the textbook and uniform suppliers are in school on Mon 4 Jan 2027. Parents may not come in, so your daughter queues and buys on her own with enough cash. If the supplier gave you a credit note for books paid for but not supplied, she brings it on 4 Jan to collect them.", s: ["connection:2", "connection:3"] },
+          { k: "note", t: "If you cannot buy in time for a good reason, the textbook and uniform suppliers are in school on Mon 4 Jan 2027. If the supplier gave you a credit note for books paid for but not supplied, bring it on 4 Jan to collect them. From 5 Jan, parents may not come into school during curriculum hours, so your daughter queues and buys on her own and needs enough cash.", s: ["connection:2", "connection:3"] },
           { k: "note", t: "Items bought are non-refundable. To exchange, go to the school bookshop within 1 week of purchase with the booklist and the official receipt. Items must be in original condition.", s: ["booklist:1"] },
           { k: "links", items: [
             { label: "See the booklist and prices", url: "#booklist" }
