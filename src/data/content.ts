@@ -9,7 +9,7 @@ import type { Content } from "./types"
 export const data = {
   meta: {
     title: "P1 2027 SACPS Hub",
-    updated: "2026-11-23",
+    updated: "2026-12-03",
     timezone: "Asia/Singapore",
     firstDay: "2027-01-04"
   },
@@ -47,6 +47,14 @@ export const data = {
       issued: null,
       issuedLabel: "No issue date printed",
       summary: "Textbooks, workbooks and stationery with prices, plus Pacific Bookstores ordering, delivery and self-collection dates."
+    },
+    {
+      id: "connection",
+      short: "Parents' Connection",
+      title: "Parents' Connection of 3 Dec 2026 (sent through Parents Gateway)",
+      issued: "2026-12-03",
+      issuedLabel: "3 December 2026",
+      summary: "First-day agenda, buying on 4 Jan, appearance reminders, revised recess for 5 to 7 Jan, dismissal timings and 2027 gate hours."
     }
   ],
 
@@ -119,30 +127,30 @@ export const data = {
       date: "2027-01-04",
       time: "9.00 am to 12.00 noon",
       title: "First day of school (P1 only)",
-      detail: "Arrive between 8.45 am and 8.55 am. Parents are encouraged to bring their daughter and stay for the Parent Engagement Session.",
+      detail: "Be there by 8.45 am. Parents stay for the Principal's Talk, the curriculum briefing and the parent-daughter recess and activity. School buses do not run today, so collect her at 12 noon.",
       go: "weeks",
       href: "/first-weeks/#d0104",
-      s: ["booklet:2", "booklet:3", "slides:43"]
+      s: ["booklet:2", "booklet:3", "slides:43", "connection:1"]
     },
     {
       date: "2027-01-05",
       endDate: "2027-01-15",
       time: "Dismissal at 1.20 pm",
       title: "P1 early dismissal",
-      detail: "From Tuesday 5 January, school runs from 7.25 am. P1 is dismissed at 1.20 pm until 15 January to ease parent traffic. Your daughter's class timetable arrives by 5 January.",
+      detail: "From Tuesday 5 January, all students report by 7.30 am and school buses start. P1 is dismissed at 1.20 pm until 15 January to ease parent traffic. Your daughter's class timetable arrives by 5 January.",
       go: "weeks",
       href: "/school-life/#dismissal-and-pick-up-points",
-      s: ["slides:46", "booklet:9", "booklet:10"]
+      s: ["slides:46", "booklet:9", "booklet:10", "connection:2", "connection:4"]
     },
     {
       date: "2027-01-05",
       endDate: "2027-01-07",
       time: "At recess",
-      title: "P4 buddy looks after your daughter at recess",
-      detail: "Tuesday to Thursday, three school days.",
+      title: "P4 buddy and earlier P1 recess",
+      detail: "Tuesday to Thursday, P1 recess is 9.10 to 9.50 am and a P4 buddy looks after your daughter. From Friday 8 January, P1 recess is 9.40 to 10.10 am.",
       go: "weeks",
       href: "/first-weeks/#d0105",
-      s: ["booklet:9", "slides:46"]
+      s: ["booklet:9", "slides:46", "connection:3"]
     },
     {
       date: "2027-01-08",
@@ -307,7 +315,7 @@ export const data = {
   keyTimes: [
     { label: "Arrive", value: "7.00 to 7.25 am", s: ["booklet:9"] },
     { label: "Lessons begin", value: "7.40 am", s: ["booklet:4"] },
-    { label: "P1 recess", value: "9.40 to 10.10 am", s: ["booklet:4"] },
+    { label: "P1 recess", value: "9.40 to 10.10 am (9.10 to 9.50 am, 5 to 7 Jan)", s: ["booklet:4", "connection:3"] },
     { label: "Dismissal", value: "1.30 pm (P1: 1.20 pm until 15 Jan)", s: ["booklet:4", "slides:46"] }
   ],
 
@@ -323,12 +331,17 @@ export const data = {
         title: "First day of school",
         items: [
           { t: "Only P1 students report to school. Hours are 9.00 am to 12.00 noon.", s: ["booklet:2", "booklet:3", "slides:43"] },
-          { t: "Arrive between 8.45 am and 8.55 am.", s: ["booklet:3", "slides:43"] },
-          { t: "Enter by St Raphael Gate or St Michael Gate. Signs and teachers on duty will guide you.", s: ["booklet:3"] },
-          { t: "9.00 to 11.00 am: Parent Engagement Session with the Principal and HODs. Your daughter has games, literacy and numeracy activities.", s: ["booklet:2", "slides:45"] },
-          { t: "11.00 am to 12.00 noon: Parent-Daughter recess and bonding activity. You can have recess with her in the canteen or pack food for her, especially if she has a special dietary requirement.", s: ["booklet:2", "booklet:3"] },
+          { t: "Arrive by 8.45 am. Teachers usher you and your daughter to the reporting venue.", s: ["booklet:3", "slides:43", "connection:1"] },
+          { t: "Enter by St Raphael Gate or St Michael Gate. Signs and teachers on duty will guide you. If you drive, park at the nearby HDB car parks.", s: ["booklet:3", "connection:1"] },
+          { t: "8.45 to 9.00 am: P1 students go to their classrooms.", s: ["connection:1"] },
+          { t: "9.00 to 9.30 am: Principal's Talk.", s: ["connection:1"] },
+          { t: "9.30 to 10.30 am: Curriculum Briefing by Key Personnel (with a toilet break). Your daughter has games, literacy and numeracy activities.", s: ["connection:1", "slides:45"] },
+          { t: "10.30 to 11.15 am: Parent-Daughter Recess. You can have recess with her in the canteen or pack food for her, especially if she has a special dietary requirement.", s: ["connection:1", "booklet:3"] },
+          { t: "11.15 am to 12.00 noon: Parent-Daughter Activity in the canteen.", s: ["connection:1"] },
           { t: "Everyone is dismissed at 12 noon. Parents are not allowed into the classrooms.", s: ["booklet:3", "slides:44"] },
-          { t: "If she goes to the school-based Student Care (YMCA) or the one opposite the school (Morning Star) at 12 noon, the Student Care staff will take her there.", s: ["booklet:3"] },
+          { t: "School buses do not run today. If she takes the school bus, collect her yourself at 12 noon. Buses start on Tuesday 5 January.", s: ["connection:1"] },
+          { t: "The school-based Student Care (YMCA) opens today for enrolled P1 students. If she goes to an outside student care centre, such as Morning Star opposite the school, confirm today's arrangements with the centre.", s: ["connection:2", "booklet:3"] },
+          { t: "The textbook and uniform suppliers are in school today. Parents may not come in during curriculum hours, so your daughter queues and buys on her own. Give her enough cash, and any credit note from the supplier for books paid for but not yet given.", s: ["connection:2", "connection:3"] },
           { t: "All girls must be in full school uniform with white school shoes and socks. Hair must be tied neatly.", s: ["slides:44"] },
           { t: "She gets a temporary plastic nametag. Be ready to fill in her dismissal pick-up point and bus number if any.", s: ["booklet:7", "booklet:8"] },
           { t: "This is the only day parents are allowed into the school during curriculum time.", s: ["booklet:3"] }
@@ -341,12 +354,14 @@ export const data = {
         label: "Tue 5 Jan",
         title: "Term 1 Week 1 begins",
         items: [
-          { t: "All P1 to P6 students report to school. Hours are 7.25 am to 1.30 pm.", s: ["booklet:9", "slides:46"] },
+          { t: "All P1 to P6 students report to school by 7.30 am, when morning assembly begins. Curriculum hours are 7.30 am to 1.30 pm.", s: ["connection:2", "connection:3"] },
           { t: "Arrive only between 7.00 am and 7.25 am. Teachers or prefects lead your daughter to class. Parents do not enter the school.", s: ["booklet:9"] },
           { t: "Start It Right (orientation) programme runs in the first days.", s: ["slides:46"] },
           { t: "P1 is dismissed at 1.20 pm until 15 January. Be at the gate by 1.20 pm if collecting at St Raphael Gate or St Joan Gate.", s: ["slides:46", "booklet:9"] },
           { t: "Your daughter's class timetable arrives by today.", s: ["booklet:10"] },
-          { t: "Her P4 buddy meets her at recess, today to Thursday.", s: ["booklet:9", "slides:46"] }
+          { t: "P1 recess is 9.10 to 9.50 am today to Thursday, and her P4 buddy meets her there. The 10-minute snack break is between 12 noon and 12.30 pm.", s: ["booklet:9", "slides:46", "connection:3"] },
+          { t: "School buses start today.", s: ["connection:1"] },
+          { t: "If you also collect an older sister, come at 1.35 pm. Staff hold P1 girls at the gates until then.", s: ["connection:4"] }
         ]
       },
       {
@@ -356,8 +371,8 @@ export const data = {
         label: "Wed 6 Jan",
         title: "Day 3",
         items: [
-          { t: "Same hours as Tuesday. 7.25 am to 1.30 pm, P1 dismissed at 1.20 pm.", s: ["booklet:9", "slides:46"] },
-          { t: "P4 buddy at recess.", s: ["booklet:9"] }
+          { t: "Same hours as Tuesday. 7.30 am to 1.30 pm, P1 dismissed at 1.20 pm.", s: ["connection:3", "slides:46"] },
+          { t: "P1 recess 9.10 to 9.50 am, with the P4 buddy.", s: ["booklet:9", "connection:3"] }
         ]
       },
       {
@@ -367,7 +382,7 @@ export const data = {
         label: "Thu 7 Jan",
         title: "Last day of the P4 buddy",
         items: [
-          { t: "Last of the three days with a P4 buddy at recess.", s: ["booklet:9", "slides:46"] },
+          { t: "Last of the three days with a P4 buddy at recess, and the last day of the 9.10 am P1 recess.", s: ["booklet:9", "slides:46", "connection:3"] },
           { t: "From tomorrow your daughter packs her bag by her class timetable.", s: ["booklet:10"] }
         ]
       },
@@ -379,6 +394,7 @@ export const data = {
         title: "Pack by the timetable",
         items: [
           { t: "Pack the school bag according to her class timetable, with only the necessary stationery.", s: ["booklet:10", "slides:26"] },
+          { t: "From Friday 8 January, P1 recess is 9.40 to 10.10 am.", s: ["connection:3"] },
           { t: "P1 is still dismissed at 1.20 pm.", s: ["slides:46"] },
           { t: "Keep the same dismissal mode and pick-up point each day. Avoid unnecessary or last-minute changes.", s: ["slides:40", "booklet:7"] }
         ]
@@ -391,7 +407,7 @@ export const data = {
         title: "Last day of 1.20 pm P1 dismissal",
         items: [
           { t: "P1 students are dismissed at 1.20 pm until 15 Jan. From 18 Jan, P1 dismissal is at 1.30 pm.", s: ["slides:46", "booklet:4"] },
-          { t: "Girls stay in their orientation groups until the end of January, then move into their form classes.", s: ["details:1"] }
+          { t: "Girls stay in their orientation groups until the end of January, then move into their form classes. The school tells you her permanent class through Parents Gateway.", s: ["details:1", "connection:2"] }
         ]
       }
     ],
@@ -578,7 +594,8 @@ export const data = {
             { t: "Self-collection in school: pre-ordering is strongly encouraged to avoid queues. See the collection dates below.", s: ["booklist:3"] },
             { t: "A one-time packaging fee applies to all orders ($0.10 for plastic or $0.90 for reusable) unless you bring your own bag.", s: ["booklist:3"] },
             { t: "Parents are strongly encouraged to buy online so that the correct edition of each book is supplied.", s: ["booklist:1"] },
-            { t: "Textbooks are sold only in schools.", s: ["booklist:3"] }
+            { t: "Textbooks are sold only in schools.", s: ["booklist:3"] },
+            { t: "The school strongly advises buying all books and uniform or PE attire during the November and December holidays.", s: ["connection:2"] }
           ] },
           { k: "h", t: "Self-collection dates (9 am to 3 pm, closed Saturday)" },
           { k: "table", plain: true, head: ["Date", "Who may collect"], rows: [
@@ -597,6 +614,7 @@ export const data = {
           ], s: ["booklist:3"] },
           { k: "note", t: "Pacific Bookstores operating hours on collection days are Monday to Friday 9 am to 3 pm, with lunch from 12 noon to 1 pm. Saturday is closed.", s: ["booklist:3"] },
           { k: "note", tone: "info", t: "If you miss the walk-in day, order online and choose self-collection in school (school books only) or home delivery (school books and uniform or PE attire).", s: ["booklet:16"] },
+          { k: "note", t: "If you cannot buy in time for a good reason, the textbook and uniform suppliers are in school on Mon 4 Jan 2027. Parents may not come in, so your daughter queues and buys on her own with enough cash. If the supplier gave you a credit note for books paid for but not supplied, she brings it on 4 Jan to collect them.", s: ["connection:2", "connection:3"] },
           { k: "note", t: "Items bought are non-refundable. To exchange, go to the school bookshop within 1 week of purchase with the booklist and the official receipt. Items must be in original condition.", s: ["booklist:1"] },
           { k: "links", items: [
             { label: "See the booklist and prices", url: "#booklist" }
@@ -638,7 +656,7 @@ export const data = {
         when: "Any time before term",
         blocks: [
           { k: "ul", items: [
-            { t: "Label pinafore, shoes, water bottle, snack boxes, planner, files and stationery with her name and class.", s: ["booklet:22"] },
+            { t: "Label pinafore, shoes, water bottle, snack boxes, wallet, bag, planner, files and stationery with her name. For now, write only her name on books and learning materials. Add her class once the school tells you her permanent class through Parents Gateway.", s: ["booklet:22", "connection:2"] },
             { t: "Write her name on the soles or inside both shoes. She takes her shoes off before entering special rooms.", s: ["booklet:22"] },
             { t: "Practise: dressing, including putting on and removing the pinafore and shoes, using the toilet, managing hygiene and hand washing, tying her own hair and shoelaces, and taking her temperature with a thermometer.", s: ["booklet:22", "slides:26"] },
             { t: "Other skills the school suggests: packing her own bag by the timetable, buying food and managing money, making healthy choices, knowing her full name, class and teachers, and knowing when and how to ask an adult for help.", s: ["slides:26", "slides:59"] },
@@ -648,6 +666,22 @@ export const data = {
           { k: "links", items: [
             { label: "NLB mobile app and myLibrary ID (go.gov.sg)", url: "https://go.gov.sg/nlb-mobile", s: ["slides:24"] },
             { label: "First week of school schoolbag guide (go.gov.sg)", url: "https://go.gov.sg/ace-first-week-of-school-schoolbag", s: ["slides:25"] }
+          ] }
+        ]
+      },
+      {
+        id: "appearance",
+        group: "anytime",
+        title: "Try on the uniform and check her appearance",
+        when: "Before Term 1",
+        blocks: [
+          { k: "ul", items: [
+            { t: "Have her try on the pinafore before Term 1, whether it is new or re-used, so there is time to alter it.", s: ["connection:2"] },
+            { t: "The pinafore should reach her knees, and the hook and eye should fasten securely.", s: ["connection:2"] },
+            { t: "White socks that cover the ankle, white shoes and her name tag.", s: ["connection:2"] },
+            { t: "Plain, simple hair accessories in blue, black or white.", s: ["connection:2"] },
+            { t: "Earrings: only one small, simple ear stud of the same design on each ear.", s: ["connection:2"] },
+            { t: "No smart watch. A watch, if worn, should be simple and small, just for telling the time.", s: ["connection:3"] }
           ] }
         ]
       },
@@ -817,14 +851,15 @@ export const data = {
                 { k: "table", head: ["Time", "What happens"], rows: [
                   ["6.45 am", "Gates open (see Gates and arrival)"],
                   ["7.00 to 7.25 am", "Arrival in school. Gather at the School Hall. Bring a storybook daily."],
-                  ["7.25 to 7.40 am", "Centering, prayers and announcements, national anthem and pledge, Form Teacher time"],
+                  ["7.30 am", "Morning assembly begins promptly. Curriculum hours are 7.30 am to 1.30 pm."],
+                  ["7.30 to 7.40 am", "Centering, prayers and announcements, national anthem and pledge, Form Teacher time"],
                   ["7.40 am", "Lessons begin"],
-                  ["9.40 to 10.10 am", "Primary 1 recess (30 minutes)"],
+                  ["9.40 to 10.10 am", "Primary 1 recess (30 minutes). From 5 to 7 Jan only, P1 recess is 9.10 to 9.50 am."],
                   ["10.10 am to 1.30 pm", "Lessons, with a 10-minute snack break in class between 12.00 and 12.30 pm"],
-                  ["1.30 pm", "Dismissal. P1 is dismissed at 1.30 pm from 18 Jan (1.20 pm until 15 Jan). Staggered dismissals begin at 1.30 pm."],
-                  ["6.00 pm", "School closes every day"]
-                ], s: ["booklet:4", "slides:32"] },
-                { k: "note", t: "Students must be seated at the assembly area by 7.25 am. Flag raising is at 7.30 am.", s: ["slides:32", "booklet:4"] },
+                  ["1.30 pm", "Dismissal for P1 and P2. P1 is dismissed at 1.20 pm from 5 to 15 Jan. P3 to P6 are dismissed at 1.35 pm."],
+                  ["5.30 pm", "Gates and the General Office close"]
+                ], s: ["booklet:4", "slides:32", "connection:3", "connection:4", "connection:5"] },
+                { k: "note", t: "Students must be seated at the assembly area by 7.25 am. Morning assembly and flag raising begin promptly at 7.30 am.", s: ["slides:32", "booklet:4", "connection:3"] },
                 { k: "p", t: "SACPS is a single-session school. About 1,200 girls arrive between 7.00 and 7.25 am and leave at staggered times in the afternoon. The secondary school next door has about another 1,200 girls arriving in the morning. The school asks for patience and graciousness at all times.", s: ["slides:33"] }
             ]
           },
@@ -865,19 +900,22 @@ export const data = {
             id: "gates-and-arrival",
             title: "Gates and arrival",
             blocks: [
+                { k: "p", t: "Opening hours in 2027, Monday to Friday." },
                 { k: "table", head: ["Gate", "For", "Arrival", "Dismissal"], rows: [
-                  ["St Gabriel Gate (Bedok North Ave 4)", "Vehicles only, in-gate", "Mon to Fri 6.45 to 7.30 am (7.35 am in wet weather)", "Mon to Fri 1.50 to 2.15 pm (cars enter only after school buses leave)"],
-                  ["St Michael Gate (Bedok North Ave 4)", "Vehicles out-gate, plus walk-in for students and visitors", "Vehicles Mon to Fri 6.45 to 7.30 am (7.35 am in wet weather)", "Vehicles Mon to Fri 1.50 to 2.15 pm (exit only after school buses leave)"],
-                  ["St Michael Gate, walk-in", "Students and visitors", "6.45 am to 6.00 pm, except during dismissal 1.20 to 1.50 pm", "Same"],
-                  ["St Raphael Gate (HDB drop-off gate)", "Students only", "Mon to Fri 6.45 to 7.30 am", "Mon to Fri 1.30 to 2.15 pm"],
-                  ["St Joan Gate (gate at the bus stop in front of school)", "Students only", "Mon to Fri 6.45 to 7.30 am", "Mon to Fri 1.30 to 2.15 pm"]
-                ], s: ["booklet:5", "slides:34"] },
+                  ["St Gabriel Gate (Bedok North Ave 4)", "Vehicles, entry only", "6.45 to 7.30 am (7.40 am in wet weather)", "1.50 to 2.15 pm. Cars enter only after school buses leave."],
+                  ["St Michael (Main) Gate (Bedok North Ave 4)", "Vehicles, exit only", "6.45 to 7.30 am (7.40 am in wet weather)", "1.50 to 2.15 pm. Cars exit only after school buses leave."],
+                  ["St Michael (Main) Gate", "Vehicles, entry and exit", "7.30 am to 1.20 pm", "1.50 to 5.30 pm"],
+                  ["St Michael (Side) Gate", "Students and visitors", "7.30 am to 1.20 pm", "1.50 to 5.30 pm"],
+                  ["St Raphael Gate (drop-off at the car park next to HDB blocks 98 to 100)", "Students only", "6.45 to 7.30 am", "1.30 to 2.15 pm. Mon and Thu (post-curricular programmes) also 2.50 to 3.30 pm and 4.00 to 4.30 pm. Tue and Fri (CCA) also 4.00 to 4.30 pm and 5.00 to 5.30 pm."],
+                  ["St Joan Gate (near the bus stop along Bedok North Ave 4)", "Students only", "6.45 to 7.30 am", "1.30 to 2.15 pm"]
+                ], s: ["connection:4", "connection:5"] },
                 { k: "ul", items: [
                   { t: "St Raphael Gate: parents can drop students off at the car park next to HDB blocks 98 to 100.", s: ["booklet:5", "slides:34"] },
                   { t: "St Joan Gate is the gate at the bus stop in front of the school. Students taking SBS bus services 17, 17A and 18 use it at arrival and dismissal. This gate belongs to the secondary school.", s: ["booklet:5", "slides:34"] },
                   { t: "St Raphael Gate and St Gabriel Gate close at 7.30 am.", s: ["booklet:4"] },
                   { t: "Parents do not enter the school with their daughter on normal days. Teachers or prefects lead her to class.", s: ["booklet:9"] },
-                  { t: "A video of the gates is on the school website under For Parents, then Useful videos.", s: ["slides:39", "booklet:7"] }
+                  { t: "Visiting parents and caregivers are attended to by security at St Michael Gate.", s: ["connection:5"] },
+                  { t: "A map of the gates is in Annex A of the Parents' Connection of 3 December 2026 (in Parents Gateway). A video of the gates is on the school website under For Parents, then Useful videos.", s: ["connection:6", "slides:39", "booklet:7"] }
                 ] },
                 { k: "accordion", title: "Driving and parking", blocks: [
                   { k: "ul", items: [
@@ -893,9 +931,13 @@ export const data = {
             title: "Dismissal and pick-up points",
             blocks: [
                 { k: "ul", items: [
+                  { t: "Dismissal is at 1.30 pm for P1 and P2 and 1.35 pm for P3 to P6. From 5 to 15 January, P1 is dismissed at 1.20 pm.", s: ["connection:4"] },
+                  { t: "Dismissal points are St Joan Gate, St Michael Gate, St Raphael Gate and the Guardian Angel Bay or school bus.", s: ["connection:4"] },
+                  { t: "If you also collect an older sister, come at 1.35 pm. Staff hold P1 girls at the gates until then.", s: ["connection:4"] },
+                  { t: "If she does not take the school bus, she must be brought to school in the morning and picked up at dismissal by a parent, guardian or authorised adult.", s: ["connection:4"] },
                   { t: "P1 students are led to their school buses and dismissal points for the first two weeks.", s: ["slides:40"] },
                   { t: "Write her daily mode of dismissal and pick-up point on the temporary nametag. Keep it consistent and teach her the name of the pick-up point.", s: ["slides:40", "booklet:7"] },
-                  { t: "If anything changes unexpectedly, contact the school before 11.00 am.", s: ["booklet:7"] },
+                  { t: "Do not change her dismissal arrangement unless there is a medical or family emergency. If anything changes unexpectedly, contact the school before 11.00 am.", s: ["connection:4", "booklet:7"] },
                   { t: "Be patient. Dismissal takes longer in the first few weeks, especially on rainy days.", s: ["slides:47"] }
                 ] },
                 { k: "table", head: ["Mode", "Where"], rows: [
@@ -917,7 +959,8 @@ export const data = {
                 { k: "ul", items: [
                   { t: "RAE Transport Services LLP provides routine trips (morning home to school, afternoon school to home) and single-trip services.", s: ["booklet:15"] },
                   { t: "Single-trip services are payable per ride for students staying back for extra lessons or CCAs. Buses leave at 4.30 pm and 5.40 pm.", s: ["booklet:15"] },
-                  { t: "Write the bus number (for example SACPS 13) on the nametag.", s: ["booklet:9"] }
+                  { t: "Write the bus number (for example SACPS 13) on the nametag.", s: ["booklet:9"] },
+                  { t: "School buses start on Tuesday 5 January 2027. On Monday 4 January, collect her yourself at 12 noon.", s: ["connection:1"] }
                 ] },
                 { k: "vendor", name: "RAE Transport Services LLP" },
                 { k: "accordion", title: "Bus fees", sub: "Updated 14 August 2026", id: "bus-fees", blocks: [
@@ -964,9 +1007,10 @@ export const data = {
             blocks: [
                 { k: "ul", items: [
                   { t: "Students must enter and leave school in a pinafore with either a blouse or the school PE t-shirt.", s: ["booklet:13"] },
-                  { t: "Regular days: white blouse and pinafore at knee length.", s: ["booklet:13"] },
+                  { t: "Regular days: white blouse and pinafore at knee length. The hook and eye on the pinafore must fasten securely.", s: ["booklet:13", "connection:2"] },
                   { t: "PE days: school PE t-shirt, school shorts and pinafore.", s: ["booklet:13"] },
-                  { t: "Footwear: white shoes and socks. White socks without 'SACPS' on them are acceptable.", s: ["booklet:13"] },
+                  { t: "Footwear: white shoes and white socks that cover the ankle. White socks without 'SACPS' on them are acceptable.", s: ["booklet:13", "connection:2"] },
+                  { t: "Earrings: only one small, simple ear stud of the same design on each ear.", s: ["connection:2"] },
                   { t: "Hair is tied up once it touches the collar of the blouse. It stays tied whenever she is in uniform, in school and outside school.", s: ["booklet:13", "slides:51"] },
                   { t: "Hair accessories are simple and only white, blue or black. Long fringes are held back with a hairband or clips. Bring spare accessories.", s: ["booklet:13", "slides:51"] },
                   { t: "Sew or iron on her name tag below the badge on the pinafore and PE t-shirt.", s: ["slides:51", "booklist:2"] }
@@ -980,7 +1024,7 @@ export const data = {
             blocks: [
                 { k: "h", t: "Recess, snacks and canteen" },
                 { k: "ul", items: [
-                  { t: "P1 recess is 30 minutes, from 9.40 to 10.10 am, in the canteen.", s: ["booklet:4", "booklet:9"] },
+                  { t: "P1 recess is 30 minutes, from 9.40 to 10.10 am, in the canteen. From 5 to 7 January only, it is 9.10 to 9.50 am.", s: ["booklet:4", "booklet:9", "connection:3"] },
                   { t: "A 10-minute snack break happens in class between 12.00 and 12.30 pm. Pack a healthy, easy-to-eat, dry snack such as fruit or a sandwich.", s: ["booklet:4"] },
                   { t: "Students may not go to the canteen during the snack break.", s: ["booklet:4"] },
                   { t: "Items marked with a star (*) at stalls 1 and 2 can be bought at recess and taken away for the snack break.", s: ["menu:1"] },
@@ -1239,7 +1283,7 @@ export const data = {
                 { k: "h", t: "Devices" },
                 { k: "ul", items: [
                   { t: "Personal digital devices, including smartphones and smartwatches, are not encouraged during school hours, including recess, CCA and after-school programmes.", s: ["slides:55"] },
-                  { t: "Smart watches are strongly discouraged because all functions other than calling and messaging must be deactivated in school. They are not allowed during school-based and national examinations (PSLE).", s: ["rules:9.1"] },
+                  { t: "She should not wear a smart watch to school. A watch, if worn, should be simple and small, just for telling the time. Smart watches are not allowed during school-based and national examinations (PSLE).", s: ["connection:3", "rules:9.1"] },
                   { t: "A student who needs to bring a handphone or smart watch with calling or messaging must have the school's permission. The Permission to Bring Electronic Device Form is valid for one year. She keeps the device in her school bag, powered off, before school starts.", s: ["slides:55", "rules:9.1"] },
                   { t: "She is responsible for keeping the device safe. The school is not responsible if any device is lost.", s: ["slides:55"] },
                   { t: "In school grounds and on learning journeys, she may not switch on or use a handphone unless a teacher permits.", s: ["rules:9.2"] },
@@ -1346,8 +1390,8 @@ export const data = {
       web: "https://www.stanthonyscanossianpri.moe.edu.sg/",
       facebook: "https://www.facebook.com/SACPS.OFFICIAL/",
       instagram: "https://www.instagram.com/sacps.official/",
-      hours: "",
-      s: ["details:1", "slides:28"]
+      hours: "General Office: Monday to Friday, 7.00 am to 5.30 pm. Pay fees or programme charges before 4.15 pm.",
+      s: ["details:1", "slides:28", "connection:5"]
     },
     reach: [
       { t: "Parents Gateway (PG): announcements and online consent forms. Turn on notifications.", s: ["booklet:19", "slides:49"] },
